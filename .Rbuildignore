@@ -16,3 +16,6 @@
 ^.*\.Rproj$
 ^\.Rproj\.user$
 ^docs$
+^CRAN-RELEASE$
+^\.positai$
+^\.claude$
