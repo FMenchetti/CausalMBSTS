@@ -17,9 +17,9 @@ date provided in \code{horizon} (or its default value) with the following column
   \item{mean}{Estimated average causal effect}
   \item{lower}{Lower bound of the two-sided (1-\code{alpha})\% credible interval. Note that \code{alpha} parameter is inherited from the object \code{object}.}
   \item{upper}{Upper bound of the two-sided (1-\code{alpha})\% credible interval}
-  \item{cum.sum}{Pointwise effect}
-  \item{cum.lower}{Lower bound of a (1-\code{alpha})\% credible interval of the pointwise effect}
-  \item{cum.upper}{Upper bound of a (1-\code{alpha})\% credible interval of the pointwise effect}
+  \item{cum.sum}{Cumulative effect}
+  \item{cum.lower}{Lower bound of a (1-\code{alpha})\% credible interval of the cumulative effect}
+  \item{cum.upper}{Upper bound of a (1-\code{alpha})\% credible interval of the cumulative effect}
   \item{bayes.pval}{Bayesian p-value for the average causal effect}
   \item{pct.causal.eff}{Probability of a causal effect (\%)}
 }
@@ -40,7 +40,6 @@ causal.2 <- CausalMBSTS(y, components = c("trend", "cycle"), cycle.period = 75,
                         s0.eps = 0.1*diag(2), niter = 100, burn = 10)
 
 sum.causal.2 <- summary(causal.2)
-print(sum.causal.2, digits = 2)
 sum.causal.2$horizon_default
 
 }

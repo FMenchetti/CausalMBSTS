@@ -19,3 +19,19 @@ Invisibly, \code{x}.
 \description{
 Format and print the estimated causal effect(s), credible interval(s), and Bayesian p-value(s) into a clear output.
 }
+\examples{
+set.seed(1)
+t <- seq(from = 0,to = 4*pi, length.out=300)
+y <- cbind(3*sin(2*t)+rnorm(300), 2*cos(2*t) + rnorm(300))
+dates <- seq.Date(from = as.Date("2015-01-01"), by = "week", length.out=300)
+int.date <- as.Date("2020-02-27")
+y[dates >= int.date,] <- y[dates >= int.date,]+2
+
+# Causal effect estimation
+causal.2 <- CausalMBSTS(y, components = c("trend", "cycle"), cycle.period = 75,
+                        dates = dates, int.date = int.date, s0.r = 0.01*diag(2),
+                        s0.eps = 0.1*diag(2), niter = 100, burn = 10)
+
+sum.causal.2 <- summary(causal.2)
+print(sum.causal.2, digits = 2)
+}

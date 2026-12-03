@@ -14,6 +14,11 @@ The following changes have been made:
 
 ## Test environments
 
+* Windows Server 2022 x64, R-devel
+  (2026-11-17 r90926 ucrt), via win-builder.
+  
+* Ubuntu 26.04.1 LTS, x86_64, R-devel
+  (2026-11-30 r91009), via R-hub  
 * win-builder windows x86_64-w64-mingw32 (r-release)
 * win-builder windows x86_64-w64-mingw32 (r-devel)
 * win-builder windows x86_64-w64-mingw32 (r-oldrelease)
@@ -27,6 +32,13 @@ The following changes have been made:
 
 ## R CMD check results
 
-0 errors | 0 warnings | 0 notes
+Win-builder: 0 errors | 0 warnings | 1 note.
+
+The CRAN incoming feasibility NOTE identifies this as a
+resubmission of an archived package and flags the words
+"Bojinov", "Menchetti", and "MBSTS". These are correctly spelled author
+surnames and the model acronym.
+
+R-hub: 0 errors | 0 warnings | 0 note
 
 * This is a patch release.

@@ -58,7 +58,7 @@ An object of class 'mbsts' which is a list with the following components:
 \describe{
   \item{eta.samples}{(\code{niter}- \code{burn}) draws from the distribution of eta_r.}
   \item{eps.samples}{(\code{niter}- \code{burn}) draws from the distribution of eps.}
-  \item{states.samples}{(\code{niter}- \code{burn}) draws from \eqn{p(alpha_t | Y_{1:T}.}}
+  \item{states.samples}{(\code{niter}- \code{burn}) draws from \eqn{p(alpha_t | Y_{1:T})}.}
   \item{Sigma.r}{(\code{niter}- \code{burn}) draws from the posterior distribution of Sigma.r.}
   \item{Sigma.eps}{(\code{niter}- \code{burn}) draws from the posterior distribution of Sigma.eps.}
   \item{Z.beta}{(\code{niter}- \code{burn}) x P matrix of the models selected at each iteration
