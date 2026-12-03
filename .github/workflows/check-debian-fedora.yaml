@@ -1,0 +1,85 @@
+name: Debian and Fedora / R-devel
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: debian-fedora-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  OMP_NUM_THREADS: "1"
+  OPENBLAS_NUM_THREADS: "1"
+  BLIS_NUM_THREADS: "1"
+  MAKEFLAGS: "-j2"
+  NOT_CRAN: "true"
+  _R_CHECK_FORCE_SUGGESTS_: "true"
+  _R_CHECK_SYSTEM_CLOCK_: "false"
+  R_LIBS_USER: /tmp/causalmbsts-r-library
+  R_LIBS: ""
+  R_LIBS_SITE: ""
+  TZ: UTC
+
+jobs:
+  check:
+    name: ${{ matrix.distro }} / R-devel
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    container:
+      image: ${{ matrix.image }}
+      options: --user root
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - distro: debian
+            image: rocker/r-devel:latest
+          - distro: fedora
+            image: ghcr.io/r-hub/containers/gcc16:latest
+
+    steps:
+      - name: Verify distribution and select R-devel
+        shell: bash
+        env:
+          EXPECTED_DISTRO: ${{ matrix.distro }}
+        run: |
+          cat /etc/os-release
+          . /etc/os-release
+          test "$ID" = "$EXPECTED_DISTRO"
+
+          if [ "$ID" = "debian" ]; then
+            devel_home="$(Rdevel RHOME)"
+            test -x "$devel_home/bin/R"
+            test -x "$devel_home/bin/Rscript"
+            printf '%s\n' "$devel_home/bin" >> "$GITHUB_PATH"
+          fi
+
+      - uses: actions/checkout@v4
+
+      - name: Record R version and numerical libraries
+        shell: Rscript {0}
+        run: |
+          print(sessionInfo())
+          print(extSoftVersion())
+          stopifnot(
+            grepl("Under development", R.version.string, fixed = TRUE)
+          )
+
+      - uses: r-hub/actions/setup-deps@v1
+        with:
+          job-config: '{"name":"${{ matrix.distro }}-devel"}'
+          dependencies: '"all"'
+
+      - uses: r-lib/actions/check-r-package@v2
+        with:
+          args: 'c("--as-cran", "--no-manual")'
+          build_args: 'c("--no-manual")'
+          upload-results: always
+          artifact-name: ${{ matrix.distro }}-R-devel-results

@@ -56,6 +56,10 @@ jobs:
 
     steps:
       - uses: r-hub/actions/checkout@v1
+      - name: Install OpenBLAS runtime for noSuggests
+        if: ${{ contains(matrix.config.container, '/nosuggests:') }}
+        shell: bash
+        run: dnf install -y openblas-threads
       - uses: r-hub/actions/platform-info@v1
         with:
           token: ${{ secrets.RHUB_TOKEN }}
