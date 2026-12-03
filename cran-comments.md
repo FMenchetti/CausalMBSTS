@@ -14,21 +14,17 @@ The following changes have been made:
 
 ## Test environments
 
-* Windows Server 2022 x64, R-devel
-  (2026-11-17 r90926 ucrt), via win-builder.
-  
-* Ubuntu 26.04.1 LTS, x86_64, R-devel
-  (2026-11-30 r91009), via R-hub  
-* win-builder windows x86_64-w64-mingw32 (r-release)
-* win-builder windows x86_64-w64-mingw32 (r-devel)
-* win-builder windows x86_64-w64-mingw32 (r-oldrelease)
-* R-hub windows-x86_64-devel (r-devel)
-* R-hub ubuntu-gcc-release (r-release)
-* R-hub ubuntu-gcc-devel (r-devel)
-* R-hub debian-gcc-devel (r-devel)
-* R-hub fedora-clang-devel (r-devel)
-* R-hub macos-m1-bigsur-release (r-release)
-* R-hub macos-highsierra-release-cran (r-release)
+* win-builder, Windows Server 2022 x64, x86_64-w64-mingw32 (r-release)
+* win-builder, Windows Server 2022 x64, x86_64-w64-mingw32 (r-devel)
+* win-builder, Windows Server 2022 x64, x86_64-w64-mingw32 (r-oldrelease, 4.5.3)
+* GitHub Actions, macOS Tahoe 26.7.2 , aarch64-apple-darwin23 (r-release)
+* GitHub Actions, Ubuntu 26.04.1 LTS, x86_64-pc-linux-gnu (r-release)
+* GitHub Actions, Ubuntu 26.04.1 LTS, x86_64-pc-linux-gnu (r-devel)
+* GitHub Actions, Ubuntu 26.04.1 LTS, x86_64-pc-linux-gnu (r-oldrelease, 4.5.3)
+* GitHub Actions, Debian GNU/Linux forky/sid, x86_64-pc-linux-gnu (r-devel)
+* GitHub Actions, Fedora Linux 44, x86_64-pc-linux-gnu (r-devel)
+* GitHub Actions, Fedora Linux 44, R-devel with BLIS.
+
 
 ## R CMD check results
 
@@ -39,6 +35,8 @@ resubmission of an archived package and flags the words
 "Bojinov", "Menchetti", and "MBSTS". These are correctly spelled author
 surnames and the model acronym.
 
-R-hub: 0 errors | 0 warnings | 0 note
+GitHub Actions: 0 errors | 0 warnings | 0 note.
 
-* This is a patch release.
+## Reverse dependencies
+
+There are currently no reverse dependencies on CRAN.
