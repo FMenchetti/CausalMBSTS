@@ -61,7 +61,7 @@ jobs:
             printf '%s\n' "$devel_home/bin" >> "$GITHUB_PATH"
           fi
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - name: Record R version and numerical libraries
         shell: Rscript {0}
@@ -75,7 +75,6 @@ jobs:
       - uses: r-hub/actions/setup-deps@v1
         with:
           job-config: '{"name":"${{ matrix.distro }}-devel"}'
-          dependencies: '"all"'
 
       - uses: r-lib/actions/check-r-package@v2
         with:
