@@ -1,5 +1,10 @@
 # CausalMBSTS
 
+<!-- badges: start -->
+[![R-CMD-check](https://github.com/FMenchetti/CausalMBSTS/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/FMenchetti/CausalMBSTS/actions/workflows/R-CMD-check.yaml)
+[![Debian/Fedora](https://github.com/FMenchetti/CausalMBSTS/actions/workflows/check-debian-fedora.yaml/badge.svg)](https://github.com/FMenchetti/CausalMBSTS/actions/workflows/check-debian-fedora.yaml)
+<!-- badges: end -->
+
 ## What is CausalMBSTS?
 CausalMBSTS is an R package that can be used to infer a causal effect of an intervention 
 on a multivariate time series. For example, if two items are frequently bought together (e.g., printer and ink) but only one of them gets a discount, what is the effect of the discount on the sales of both products? To answer this question, the dependence structure between the items must be considered. The package does so by using Multivariate Bayesian Structural Time Series models (MBSTS). 
