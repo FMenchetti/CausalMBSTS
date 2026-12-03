@@ -1,0 +1,39 @@
+name: BLIS check
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-blis:
+    runs-on: ubuntu-latest
+
+    container:
+      image: ghcr.io/r-hub/containers/blis:latest
+
+    env:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      BLIS_NUM_THREADS: "1"
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify BLIS
+        shell: Rscript {0}
+        run: |
+          print(sessionInfo())
+          blas <- extSoftVersion()[["BLAS"]]
+          stopifnot(grepl("blis", blas, ignore.case = TRUE))
+
+      - uses: r-hub/actions/setup-deps@v1
+        with:
+          job-config: '{"name":"blis"}'
+
+      - uses: r-lib/actions/check-r-package@v2
+        with:
+          args: 'c("--as-cran", "--no-manual")'
+          build_args: 'c("--no-manual")'
+          upload-results: always
