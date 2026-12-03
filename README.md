@@ -16,7 +16,8 @@ Aside from causal inference, the package can also be used for forecasting. This 
 
 ```{r}
 # Get CausalMBSTS from GitHub
-devtools::install_github("FMenchetti/CausalMBSTS", build_vignettes = TRUE)
+pak::pak("FMenchetti/CausalMBSTS")
+library(CausalMBSTS)
 
 # Get CausalMBSTS from CRAN
 install.packages("CausalMBSTS")
